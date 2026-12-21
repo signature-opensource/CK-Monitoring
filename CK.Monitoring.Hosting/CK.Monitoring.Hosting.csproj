@@ -10,4 +10,8 @@
   <ItemGroup>
     <ProjectReference Include="..\CK.Monitoring\CK.Monitoring.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- CK.Monitoring.WebHosting configures the GrandOutput.Default of a web application that is its own host. -->
+    <InternalsVisibleTo Include="CK.Monitoring.WebHosting" />
+  </ItemGroup>
 </Project>

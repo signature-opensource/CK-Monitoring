@@ -13,6 +13,10 @@ namespace Microsoft.Extensions.Hosting;
 /// They apply to the builder of a host only: a builder created inside a running host (the web application of an endpoint
 /// for instance) must not reconfigure the <see cref="GrandOutput.Default"/>.
 /// </para>
+/// <para>
+/// A basic web application, that is its own host, finds <c>WebApplicationBuilder.UseCKMonitoring</c> in the
+/// CK.Monitoring.WebHosting package.
+/// </para>
 /// </summary>
 public static class HostApplicationBuilderMonitoringExtensions
 {
@@ -135,13 +139,7 @@ public static class HostApplicationBuilderMonitoringExtensions
     /// <returns>The builder.</returns>
     public static HostApplicationBuilder UseCKMonitoring( this HostApplicationBuilder builder )
     {
-        var t = typeof( GrandOutputConfigurator );
-        IDictionary<object, object> props = ((IHostApplicationBuilder)builder).Properties;
-        if( !props.ContainsKey( t ) )
-        {
-            props.Add( t, t );
-            _ = new GrandOutputConfigurator( builder, isDefaultGrandOutput: true );
-        }
+        GrandOutputConfigurator.EnsureDefault( builder );
         return builder;
     }
 

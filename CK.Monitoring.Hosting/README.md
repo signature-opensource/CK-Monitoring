@@ -30,6 +30,10 @@ run before any ActivityMonitor is instantiated, and it is safe to call more than
 builder. It is for the builder of a host only: a builder created inside a running host (the web application of an
 endpoint for instance) must not reconfigure the `GrandOutput.Default`.
 
+A basic web application is its own host, built by a `WebApplicationBuilder`. For it, the package
+[CK.Monitoring.WebHosting](../CK.Monitoring.WebHosting/README.md), built on this one, provides the same
+`UseCKMonitoring()` on the `WebApplicationBuilder`.
+
 ## The "CK-Monitoring" section is the whole configuration surface.
 
 `UseCKMonitoring()` reads the configuration section named "CK-Monitoring" - a section, not a file, so

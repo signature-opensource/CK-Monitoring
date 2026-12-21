@@ -57,6 +57,25 @@ sealed class GrandOutputConfigurator
 
     }
 
+    /// <summary>
+    /// Configures the <see cref="GrandOutput.Default"/> from the "CK-Monitoring" section of the configuration of the
+    /// <paramref name="builder"/>, once per builder.
+    /// <para>
+    /// The public entry points restrict the builder to the one of a host: <c>HostApplicationBuilder.UseCKMonitoring</c>
+    /// here, <c>WebApplicationBuilder.UseCKMonitoring</c> in CK.Monitoring.WebHosting.
+    /// </para>
+    /// </summary>
+    /// <param name="builder">The builder of a host.</param>
+    internal static void EnsureDefault( IHostApplicationBuilder builder )
+    {
+        var t = typeof( GrandOutputConfigurator );
+        if( !builder.Properties.ContainsKey( t ) )
+        {
+            builder.Properties.Add( t, t );
+            _ = new GrandOutputConfigurator( builder, isDefaultGrandOutput: true );
+        }
+    }
+
     public GrandOutputConfigurator( IHostApplicationBuilder builder, bool isDefaultGrandOutput )
     {
         _configuration = builder.Configuration;

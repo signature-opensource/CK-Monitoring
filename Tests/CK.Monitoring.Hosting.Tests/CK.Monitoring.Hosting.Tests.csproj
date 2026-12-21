@@ -16,6 +16,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\CK.Monitoring.Hosting\CK.Monitoring.Hosting.csproj" />
+    <ProjectReference Include="..\..\CK.Monitoring.WebHosting\CK.Monitoring.WebHosting.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!--

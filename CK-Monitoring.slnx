@@ -12,6 +12,7 @@
     <Project Path="Tests/CK.Monitoring.Tests/CK.Monitoring.Tests.csproj" />
   </Folder>
   <Project Path="CK.Monitoring.Hosting/CK.Monitoring.Hosting.csproj" />
+  <Project Path="CK.Monitoring.WebHosting/CK.Monitoring.WebHosting.csproj" />
   <Project Path="CK.Monitoring/CK.Monitoring.csproj" />
   <Properties Name="Performance">
     <Property Name="HasPerformanceSessions" Value="true" />
